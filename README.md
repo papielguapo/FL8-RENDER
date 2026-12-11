@@ -2,7 +2,7 @@
 
 VST3 y aplicacion independiente para Windows x64 que procesan audio offline con una copia local del motor original de FL Studio 8.
 
-![FL8 RENDER](docs/vst.png)
+![English interface](docs/vst-en.png)
 
 ## Funciones
 
