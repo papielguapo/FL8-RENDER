@@ -24,15 +24,13 @@ No se promete identidad binaria con cualquier proyecto exportado manualmente des
 
 ![Componentes](docs/installer-components.png)
 
-El instalador local usa Inno Setup 7 e incluye el logo y la musica aportados para este proyecto. La pista de audio se mantiene como entrada local y no se publica en el repositorio. La musica arranca al abrir el asistente, se reproduce en bucle y no tiene boton de silencio en el asistente. Se detiene al cerrar. La pista original OGG se conserva; el proceso de compilacion genera un WAV de 16 bits a su frecuencia original, normalizado a pico maximo de 0 dBFS, sin atenuacion adicional.
-
-Instala el VST3 en Common Files/VST3 y permite añadir la aplicacion independiente. Incluye desinstalador estandar. Una instalacion anterior de FL8 Render Bridge se aparta fuera de la carpeta de escaneo VST3, en Common Files/PAPIELGUAPO/FL8 RENDER/Backups para evitar dos plugins con el mismo identificador; se conserva como copia, no se elimina.
+Instala el VST3 en Common Files/VST3 y permite añadir la aplicacion independiente. Incluye desinstalador estandar. Una instalacion anterior de FL8 Render Bridge se aparta fuera de la carpeta de escaneo VST3, en Common Files/USER/FL8 RENDER/Backups para evitar dos plugins con el mismo identificador; se conserva como copia, no se elimina.
 
 **Este repositorio publico contiene codigo, recursos de interfaz y capturas. No contiene FLEngine.dll, plugins de Image-Line, claves, una copia de FL8 ni el instalador local que incorpora ese runtime.** Para crear el instalador local se debe aportar una carpeta de payload propia.
 
 ## Motor local y configuracion
 
-El puente detecta el runtime junto al plugin o en su instalacion VST3. Antes de renderizar prepara una copia de trabajo en `%LOCALAPPDATA%/papielguapo/FL8 RENDER/Runtime`. FL8 escribe alli su configuracion del navegador, evitando escribir en Program Files. La instalacion original y la licencia no se modifican. Las activaciones y ediciones disponibles siguen dependiendo de una licencia legitima de Image-Line.
+El puente detecta el runtime junto al plugin o en su instalacion VST3. Antes de renderizar prepara una copia de trabajo en `%LOCALAPPDATA%/USER/FL8 RENDER/Runtime`. FL8 escribe alli su configuracion del navegador, evitando escribir en Program Files. La instalacion original y la licencia no se modifican. Las activaciones y ediciones disponibles siguen dependiendo de una licencia legitima de Image-Line.
 
 ## Compilar
 
