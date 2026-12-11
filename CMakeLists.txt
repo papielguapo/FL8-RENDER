@@ -9,7 +9,7 @@ if(NOT JUCE_PATH OR NOT EXISTS "${BRIDGE_HELPER}")
  message(FATAL_ERROR "Set JUCE_PATH and BRIDGE_HELPER")
 endif()
 add_subdirectory("${JUCE_PATH}" "${CMAKE_BINARY_DIR}/JUCE")
-juce_add_binary_data(BridgeResources SOURCES "${BRIDGE_HELPER}" Assets/OfficialFL8.png Assets/FLChan.png Assets/TransportBtns.png Assets/TransportControls.png Assets/OPENFOLDER.png Assets/MockFolder.png Assets/MockRecord.png)
+juce_add_binary_data(BridgeResources SOURCES "${BRIDGE_HELPER}" Assets/OfficialFL8.png Assets/RenderFruit.png Assets/FLChan.png Assets/TransportBtns.png Assets/TransportControls.png Assets/OPENFOLDER.png Assets/MockFolder.png Assets/MockRecord.png)
 juce_add_plugin(FL8RenderBridge COMPANY_NAME papielguapo BUNDLE_ID com.papielguapo.fl8renderbridge
  PLUGIN_MANUFACTURER_CODE Piel PLUGIN_CODE F8Rb PRODUCT_NAME "FL8 RENDER" ICON_BIG "Assets/OfficialFL8.png"
  FORMATS VST3 Standalone VST3_CATEGORIES Fx Tools IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE COPY_PLUGIN_AFTER_BUILD FALSE)

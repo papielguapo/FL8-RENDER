@@ -18,6 +18,12 @@ VST3 y aplicacion independiente para Windows x64 que procesan audio offline con 
 
 No se promete identidad binaria con cualquier proyecto exportado manualmente desde FL8: depende de la cadena y de la configuracion utilizada.
 
+## Idioma: Español / English
+
+Haz **clic derecho en el logo de la esquina superior izquierda** y selecciona **Español** o **English**. Funciona tanto en la ventana principal como en Lotes. Los botones, ayudas, titulos de dialogos, estados y errores propios del puente cambian sin reiniciar. La eleccion se guarda en las preferencias y en el proyecto del DAW. Los nombres originales de presets y los nombres de archivos se conservan.
+
+![English interface](docs/vst-en.png)
+
 ## Instalador
 
 ![Instalador](docs/installer.png)
@@ -53,3 +59,7 @@ Los 26 presets de Maximus y la cadena Limiter > Soft Clipper han completado rend
 ## Licencias
 
 El codigo propio se distribuye bajo GPL-3.0; JUCE mantiene sus terminos. Los nombres, logos, personajes y recursos originales de FL Studio pertenecen a sus titulares y no quedan relicenciados por la GPL del codigo. El logo del instalador y la musica fueron aportados por el autor del proyecto. Software independiente, sin afiliacion ni respaldo de Image-Line.
+
+### Transporte con teclado
+
+Con la ventana del plugin enfocada, **Espacio** alterna reproduccion y parada conservando la posicion. **Dos pulsaciones seguidas de Espacio** (350 ms) detienen y vuelven al inicio. Mantener la tecla pulsada no repite la accion. Los campos de texto conservan el uso normal del espacio.
