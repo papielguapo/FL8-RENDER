@@ -1,0 +1,14 @@
+{
+  "installerExitCode": 0,
+  "verifiedPluginFiles": 7094,
+  "standaloneMatches": true,
+  "testInstallConfinedToWorkspace": true,
+  "musicAutoplayVerified": true,
+  "musicMuteButtonPresent": false,
+  "maximusPresetsRendered": 26,
+  "cppRuntimeBundledStatically": true,
+  "runtimeWritesToUserData": true,
+  "musicPeakDbFS": 0,
+  "musicCanBeMutedInInstaller": false,
+  "installerDestination": "Common Files/VST3/FL8 RENDER.vst3"
+}

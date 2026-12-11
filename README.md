@@ -1,0 +1,57 @@
+# FL8 RENDER · PAPIELGUAPO
+
+VST3 y aplicacion independiente para Windows x64 que procesan audio offline con una copia local del motor original de FL Studio 8.
+
+![FL8 RENDER](docs/vst.png)
+
+## Funciones
+
+- Audio individual, captura del DAW y procesamiento por lotes de stems y drumkits.
+- Stems conserva inicio y duracion; Drumkit ofrece recorte de silencio y fades.
+- Comparacion A/B, arrastre de WAV al DAW y audio conservado en la carpeta del proyecto.
+- Normalizacion de entrada y salida independientes. En stems se aplica ganancia comun; en drumkits, por muestra.
+- Basic sin efectos, Fruity Limiter, Fruity Soft Clipper y ambas cadenas a +5,46 dB.
+- 26 presets originales de Maximus disponibles en el master. Los 26 presets se han probado con el motor original. El puente no intenta guardar el proyecto FLP para comprobar la carga; no activa ni modifica la licencia de Maximus.
+- Frecuencia de salida del DAW, interpolacion seleccionable y WAV de 16, 24 o 32 bits float.
+- Cursor triangular con posicion de reproduccion, cambio de plantillas con rueda y tamaño de ventana persistente.
+- Picker Chan en el boton Lotes.
+
+No se promete identidad binaria con cualquier proyecto exportado manualmente desde FL8: depende de la cadena y de la configuracion utilizada.
+
+## Instalador
+
+![Instalador](docs/installer.png)
+
+![Componentes](docs/installer-components.png)
+
+El instalador local usa Inno Setup 7 e incluye el logo y la musica aportados para este proyecto. La pista de audio se mantiene como entrada local y no se publica en el repositorio. La musica arranca al abrir el asistente, se reproduce en bucle y no tiene boton de silencio en el asistente. Se detiene al cerrar. La pista original OGG se conserva; el proceso de compilacion genera un WAV de 16 bits a su frecuencia original, normalizado a pico maximo de 0 dBFS, sin atenuacion adicional.
+
+Instala el VST3 en Common Files/VST3 y permite añadir la aplicacion independiente. Incluye desinstalador estandar. Una instalacion anterior de FL8 Render Bridge se aparta fuera de la carpeta de escaneo VST3, en Common Files/PAPIELGUAPO/FL8 RENDER/Backups para evitar dos plugins con el mismo identificador; se conserva como copia, no se elimina.
+
+**Este repositorio publico contiene codigo, recursos de interfaz y capturas. No contiene FLEngine.dll, plugins de Image-Line, claves, una copia de FL8 ni el instalador local que incorpora ese runtime.** Para crear el instalador local se debe aportar una carpeta de payload propia.
+
+## Motor local y configuracion
+
+El puente detecta el runtime junto al plugin o en su instalacion VST3. Antes de renderizar prepara una copia de trabajo en `%LOCALAPPDATA%/papielguapo/FL8 RENDER/Runtime`. FL8 escribe alli su configuracion del navegador, evitando escribir en Program Files. La instalacion original y la licencia no se modifican. Las activaciones y ediciones disponibles siguen dependiendo de una licencia legitima de Image-Line.
+
+## Compilar
+
+Requisitos: Windows, Visual Studio con C++ x86/x64, Windows SDK, CMake, JUCE 8 y Python con `soundfile` y `numpy` para preparar la musica.
+
+1. Compila `Engine/Engine.cpp` como x86 con `/MT` y las bibliotecas user32, gdi32, ole32 y advapi32. `Engine/build.cmd` es un ejemplo.
+2. Configura CMake con `-DJUCE_PATH=<JUCE>` y `-DBRIDGE_HELPER=<FL8RenderEngine.exe>`.
+3. Compila los targets `FL8RenderBridge_VST3`, `FL8RenderBridge_Standalone` y `BridgeChecks` en Release x64.
+4. Para el instalador, prepara una carpeta privada con `FL8 RENDER.exe` y `FL8 RENDER.vst3` completos. Si incluye el runtime, debe estar bajo `Contents/Resources/FL8` dentro del bundle.
+5. Ejecuta `scripts/Build-Installer.ps1 -PayloadRoot <carpeta> -Compiler <ISCC.exe> -MusicPath <tu-pista.ogg>`.
+
+El instalador se genera en `Dist`, ignorado por Git. Los recursos y binarios de Image-Line deben proceder de una copia propia y no se publican desde este proyecto.
+
+## Verificacion
+
+Los 26 presets de Maximus y la cadena Limiter > Soft Clipper han completado render, alineacion y duracion original. La configuracion del navegador se escribe en la copia de trabajo del usuario, evitando accesos denegados en Program Files.
+
+`BridgeChecks` comprueba audio, persistencia, estado del proyecto, fuentes, normalizacion, geometria e integracion opcional con FL8. El instalador tiene un modo `/PREVIEW` que no permite instalar y un build de pruebas que confina los archivos a una carpeta elegida, sin crear accesos directos ni registro de desinstalacion.
+
+## Licencias
+
+El codigo propio se distribuye bajo GPL-3.0; JUCE mantiene sus terminos. Los nombres, logos, personajes y recursos originales de FL Studio pertenecen a sus titulares y no quedan relicenciados por la GPL del codigo. El logo del instalador y la musica fueron aportados por el autor del proyecto. Software independiente, sin afiliacion ni respaldo de Image-Line.

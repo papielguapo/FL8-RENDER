@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.22)
+project(FL8RenderBridge VERSION 0.1.1 LANGUAGES C CXX)
+if(MSVC)
+ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+set(JUCE_PATH "" CACHE PATH "JUCE source directory")
+set(BRIDGE_HELPER "" CACHE FILEPATH "Built x86 FL8RenderEngine.exe")
+if(NOT JUCE_PATH OR NOT EXISTS "${BRIDGE_HELPER}")
+ message(FATAL_ERROR "Set JUCE_PATH and BRIDGE_HELPER")
+endif()
+add_subdirectory("${JUCE_PATH}" "${CMAKE_BINARY_DIR}/JUCE")
+juce_add_binary_data(BridgeResources SOURCES "${BRIDGE_HELPER}" Assets/OfficialFL8.png Assets/FLChan.png Assets/TransportBtns.png Assets/TransportControls.png Assets/OPENFOLDER.png Assets/MockFolder.png Assets/MockRecord.png)
+juce_add_plugin(FL8RenderBridge COMPANY_NAME papielguapo BUNDLE_ID com.papielguapo.fl8renderbridge
+ PLUGIN_MANUFACTURER_CODE Piel PLUGIN_CODE F8Rb PRODUCT_NAME "FL8 RENDER" ICON_BIG "Assets/OfficialFL8.png"
+ FORMATS VST3 Standalone VST3_CATEGORIES Fx Tools IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
+target_sources(FL8RenderBridge PRIVATE Source/Plugin.cpp Source/Render.cpp)
+target_compile_features(FL8RenderBridge PRIVATE cxx_std_17)
+target_compile_definitions(FL8RenderBridge PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 NOMINMAX)
+target_link_libraries(FL8RenderBridge PRIVATE BridgeResources juce::juce_audio_utils juce::juce_dsp
+ PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+juce_add_console_app(BridgeChecks PRODUCT_NAME "FL8 Render Bridge Checks")
+target_sources(BridgeChecks PRIVATE Tests/Checks.cpp)
+target_compile_features(BridgeChecks PRIVATE cxx_std_17)
+target_link_libraries(BridgeChecks PRIVATE FL8RenderBridge BridgeResources juce::juce_audio_utils juce::juce_dsp)
+
+set_target_properties(FL8RenderBridge_Standalone PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/FL8RenderBridge_artefacts/Release/Standalone-current")
