@@ -63,3 +63,7 @@ El codigo propio se distribuye bajo GPL-3.0; JUCE mantiene sus terminos. Los nom
 ### Transporte con teclado
 
 Con la ventana del plugin enfocada, **Espacio** alterna reproduccion y parada conservando la posicion. **Dos pulsaciones seguidas de Espacio** (350 ms) detienen y vuelven al inicio. Mantener la tecla pulsada no repite la accion. Los campos de texto conservan el uso normal del espacio.
+
+### Escucha y flujo de trabajo
+
+Play reproduce el audio seleccionado en bucle hasta pulsar Pausa o Stop. A/B compara los archivos a su nivel real: se ha retirado Match loudness. Las casillas activas son naranjas y los controles se agrupan por carga/render, comparacion/transporte y exportacion. Resample selecciona la interpolacion real del motor FL8; no se incluyen modos de estiramiento que necesiten alterar tono o duracion.

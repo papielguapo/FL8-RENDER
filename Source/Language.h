@@ -4,7 +4,7 @@ namespace fl8ui {
 inline juce::String translate(const juce::String& source,int language){
  if(language!=1)return source;
  struct Entry{const char*es;const char*en;};static const Entry entries[]={
-  {"Cargar audio","Load audio"},
+  {"Reproduccion en bucle","Loop playback"},{"Exportar audio","Export audio"},{"Cargar audio","Load audio"},
   {"Capturar","Capture"},
   {"Detener captura","Stop capture"},
   {"RENDERIZAR CON FL8","RENDER WITH FL8"},
