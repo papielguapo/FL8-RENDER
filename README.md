@@ -67,3 +67,7 @@ Con la ventana del plugin enfocada, **Espacio** alterna reproduccion y parada co
 ### Escucha y flujo de trabajo
 
 Play reproduce el audio seleccionado en bucle hasta pulsar Pausa o Stop. A/B compara los archivos a su nivel real: se ha retirado Match loudness. Las casillas activas son naranjas y los controles se agrupan por carga/render, comparacion/transporte y exportacion. Resample selecciona la interpolacion real del motor FL8; no se incluyen modos de estiramiento que necesiten alterar tono o duracion.
+
+### Continuidad de la escucha
+
+La preescucha conserva sus audios si la interfaz esta ocupada: nunca sustituye un bloque de escucha por la entrada del DAW. Las transiciones de transporte, cursor, A/B y bucle se suavizan durante 2 ms para evitar discontinuidades. El interior del audio a igual frecuencia de muestreo se comprueba muestra por muestra. Este suavizado es exclusivo de la escucha: no modifica los archivos originales, renderizados, exportados o arrastrados. Skin oscura en las vistas principal y de lotes, casillas naranjas y transporte original de FL8.

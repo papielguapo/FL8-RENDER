@@ -21,8 +21,9 @@ public:
  void addBatch(const juce::Array<juce::File>&);void clearBatch();void startBatch(const juce::File&,bool trim);bool selectBatch(int);std::vector<BatchItem> getBatch();
  juce::CriticalSection lock;std::shared_ptr<bridge::Audio>original,rendered;bridge::Options options;juce::File resultFile,jobFolder,sourceFile,projectDirectory;
  std::atomic<bool>busy{false},cancel{false},recording{false},captureFull{false},playing{false},useB{false},match{true};std::atomic<double>progress{0},hostRate{48000};
- int editorWidth=1100,editorHeight=580;int trimmed=0;double playPosition=0,matchGain=1;bool showEngine=false;
+ int editorWidth=1100,editorHeight=580;int trimmed=0;std::atomic<double>playPosition{0};double matchGain=1;bool showEngine=false;
 private:
+ std::shared_ptr<bridge::Audio> previewOriginal,previewRendered;const bridge::Audio*lastPreviewSource=nullptr;double expectedPreviewPosition=0;float lastMonitor[2]{},monitorOffset[2]{};int monitorFadeRemaining=0;bool monitorWasPlaying=false;
  std::atomic<int> selectedLanguage{0};std::vector<BatchItem> batch;std::unique_ptr<juce::PropertiesFile>preferences;juce::File assetsDirectory;juce::String relativeSource,relativeRender;std::thread worker;juce::String status="Carga audio o captura un tramo del DAW.";juce::AudioBuffer<float>captureBuffer;int captured=0;double captureRate=48000;
  JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BridgeProcessor)
 };
