@@ -4,9 +4,13 @@ VST3 y aplicacion independiente para Windows x64 que procesan audio offline con 
 
 ![English interface](docs/vst-en.png)
 
-## Version 0.2.0
+## Version 0.3.0
 
-- A/B sincronizado y seleccionado en naranja; **Versiones** abre el historial junto a A y B.
+- Skins rediseñadas para la ventana principal y Lotes: superficies grafito, tipografia consistente, mejor contraste y controles agrupados.
+- Zoom con rueda y seleccion con Shift + arrastrar; bucle de la seleccion para comparar fragmentos sin recortar los WAV exportados.
+- Edicion de filas: quitar, subir y bajar seleccionadas con menu contextual, Supr y Alt + flechas.
+- Aviso discreto si B corresponde a ajustes anteriores, sin impedir escuchar o exportar esa version.
+- A/B sincronizado y seleccionado en naranja; **B RENDER** incluye una flecha que abre el historial.
 - Exportacion rapida con destino y sufijo recordados, nombres sin sobrescrituras y estructura de carpetas.
 - Importacion de carpetas, seleccion multiple de resultados y progreso por archivo y total.
 - Lotes recuperables desde el proyecto, verificacion de resultados y reanudacion sin repetir archivos terminados.
@@ -14,7 +18,7 @@ VST3 y aplicacion independiente para Windows x64 que procesan audio offline con 
 - Preparacion y calibracion reutilizadas, con una instancia limpia del motor por render.
 - Sin medidores de efecto en tiempo real. Indicador FL Studio 8 fijo; transporte original y casillas naranjas.
 
-[Uso, recuperacion y comprobaciones de 0.2.0](docs/release-0.2.0.md).
+[Interfaz y nuevas funciones de 0.3.0](docs/release-0.3.0.md). [Uso y recuperacion de lotes](docs/release-0.2.0.md).
 
 ![Lotes](docs/batch.png)
 

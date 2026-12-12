@@ -15,9 +15,13 @@ public:
  void getStateInformation(juce::MemoryBlock&)override;void setStateInformation(const void*,int)override;
  bool setProjectDirectory(const juce::File&);juce::File selectedAudioFile();bool load(const juce::File&);void capture();void stopCapture();void startRender();void stop();void saveSize(int,int,bool flush=false);void setStatus(juce::String);juce::String getStatus();
  struct BatchItem {juce::File source,output;juce::String status="Pendiente",settings,relativeName,inputFingerprint,outputFingerprint,stageSettings,stageFingerprint;juce::File stage;double fraction=0;};
- struct RenderVersion {juce::File source,file;juce::String name,label;int mode=0;juce::int64 created=0;};
+ struct RenderVersion {juce::File source,file;juce::String name,label;int mode=0;juce::int64 created=0;juce::String settings;};
  int getHistorySize(){juce::ScopedLock l(lock);return int(history.size());}
- std::vector<RenderVersion> getHistory();bool selectHistory(int);void rememberRender(const juce::File&,const juce::String&,int);void selectComparison(bool);
+ std::vector<RenderVersion> getHistory();bool selectHistory(int);void rememberRender(const juce::File&,const juce::String&,int,juce::String settings={});void selectComparison(bool);
+ static juce::String settingsKey(const bridge::Options&,double rate);bool renderIsOutdated();
+ void setPreviewSelection(double,double,bool loop=true);void clearPreviewSelection();
+ std::atomic<double> selectionStart{0},selectionEnd{0},viewStart{0},viewLength{0};std::atomic<bool> selectionLoop{false};
+ bool removeBatch(const juce::SparseSet<int>&);juce::SparseSet<int> moveBatch(const juce::SparseSet<int>&,int);
  void checkpointWorkflow();void writeWorkflow(juce::XmlElement&);void restoreWorkflow(const juce::XmlElement&,bool journal=true);bool recoverBatch();
  void setExportOptions(const juce::File&,juce::String);juce::File exportCurrent();juce::File publishAudio(const bridge::Audio&,const juce::File&,const juce::String&,juce::String&);juce::StringArray selectedBatchFiles(const juce::SparseSet<int>&);
  juce::File batchDestination,exportDestination;juce::String exportSuffix=" - FL8";bool batchTrim=false;
@@ -32,7 +36,8 @@ public:
  int editorWidth=1100,editorHeight=580;int trimmed=0;std::atomic<double>playPosition{0};double matchGain=1;bool showEngine=false;
 private:
  std::atomic<int> comparisonRequest{-1};juce::String workflowId=juce::Uuid().toString();std::vector<RenderVersion>history;
- std::shared_ptr<bridge::Audio> previewOriginal,previewRendered;const bridge::Audio*lastPreviewSource=nullptr;double expectedPreviewPosition=0;float lastMonitor[2]{},monitorOffset[2]{};int monitorFadeRemaining=0;bool monitorWasPlaying=false;
+ double cachedSelectionStart=0,cachedSelectionEnd=0;bool cachedSelectionLoop=false;
+ std::shared_ptr<bridge::Audio> previewOriginal,previewRendered;const bridge::Audio*lastPreviewSource=nullptr;double expectedPreviewPosition=0;float lastMonitor[2]{},lastPreviewRaw[2]{},monitorOffset[2]{};int monitorFadeRemaining=0,monitorFadeLength=1;bool monitorWasPlaying=false;
  std::atomic<int> selectedLanguage{0};std::vector<BatchItem> batch;std::unique_ptr<juce::PropertiesFile>preferences;juce::File assetsDirectory;juce::String relativeSource,relativeRender;std::thread worker;juce::String status="Carga audio o captura un tramo del DAW.";juce::AudioBuffer<float>captureBuffer;int captured=0;double captureRate=48000;
  JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BridgeProcessor)
 };

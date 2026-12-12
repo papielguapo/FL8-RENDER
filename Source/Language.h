@@ -4,6 +4,27 @@ namespace fl8ui {
 inline juce::String translate(const juce::String& source,int language){
  if(language!=1)return source;
  struct Entry{const char*es;const char*en;};static const Entry entries[]={
+  {"Editar","Edit"},
+  {"Editar lote","Edit batch"},
+  {"Quitar seleccion","Remove selection"},
+  {"Subir seleccion","Move selection up"},
+  {"Bajar seleccion","Move selection down"},
+  {"Vaciar lote","Clear batch"},
+  {"Clic derecho en filas para editar. Supr: quitar. Alt + arriba/abajo: mover.","Right-click rows to edit. Delete: remove. Alt + up/down: move."},
+  {"Repetir seleccion","Loop selection"},
+  {"Zoom a seleccion","Zoom to selection"},
+  {"Ver audio completo","Show full audio"},
+  {"Borrar seleccion","Clear selection"},
+  {"Rueda: zoom. Shift + arrastrar: seleccion. Clic derecho: opciones. Arrastrar: exportar audio.","Wheel: zoom. Shift + drag: select. Right-click: options. Drag: export audio."},
+  {"Rueda: zoom / Shift + arrastrar: seleccion","Wheel: zoom / Shift + drag: select"},
+  {"Seleccion: ","Selection: "},
+  {" / BUCLE"," / LOOP"},
+  {"AJUSTES ANTERIORES / ","PREVIOUS SETTINGS / "},
+  {"B usa ajustes anteriores. Vuelve a renderizar para aplicar los actuales.","B uses previous settings. Render again to apply the current settings."},
+  {"Escuchar render B","Listen to render B"},
+  {"Render disponible","Render available"},
+  {"Selecciona filas para comparar o exportar","Select rows to compare or export"},
+
  {"Proyecto: ","Project: "},
  {"Versiones","Versions"},
  {"Esperando al motor de otra instancia...","Waiting for another instance to release the engine..."},

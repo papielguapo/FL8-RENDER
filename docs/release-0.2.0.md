@@ -1,5 +1,7 @@
 # FL8 RENDER 0.2.0
 
+En 0.3.0, el boton Versiones se sustituye por la flecha integrada en **B RENDER**. El resto del flujo descrito aqui se conserva.
+
 ## Interfaz
 
 - A/B indica en naranja la fuente que se esta escuchando. El cambio se aplica en un limite de bloque de audio y conserva el instante, incluso entre fuentes con frecuencias distintas.

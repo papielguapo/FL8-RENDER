@@ -1,2 +1,20 @@
 #pragma once
+// A single visual B control with independent audition and history hit areas.
+class RenderCompareButton final:public juce::Component {
+ class HistoryArrow final:public juce::Button {
+  juce::TextButton&body;
+ public:explicit HistoryArrow(juce::TextButton&button):juce::Button("Render history"),body(button){setComponentID("render-history");setMouseCursor(juce::MouseCursor::PointingHandCursor);}
+  void paintButton(juce::Graphics&g,bool over,bool down)override{auto area=getLocalBounds().toFloat().reduced(2,5);if(over||down){g.setColour((down?juce::Colours::black:juce::Colours::white).withAlpha(.12f));g.fillRoundedRectangle(area,3);}bool selected=body.getToggleState();g.setColour((selected?juce::Colour(0xff503615):juce::Colour(0xffaebdc3)).withAlpha(isEnabled()?.6f:.2f));g.drawVerticalLine(0,8.f,float(getHeight()-8));juce::Path arrow;float x=getWidth()*.5f,y=getHeight()*.5f;arrow.startNewSubPath(x-4,y-2);arrow.lineTo(x,y+2);arrow.lineTo(x+4,y-2);g.setColour((selected?juce::Colour(0xff30220f):juce::Colour(0xffe1e6e9)).withAlpha(isEnabled()?1.f:.25f));g.strokePath(arrow,juce::PathStrokeType(1.7f,juce::PathStrokeType::curved,juce::PathStrokeType::rounded));}
+ };
+ juce::TextButton body{"B RENDER"};HistoryArrow arrow{body};
+public:
+ std::function<void()>onClick,onHistory;
+ RenderCompareButton(){setComponentID("render-compare-group");body.setComponentID("comparison-render");addAndMakeVisible(body);addAndMakeVisible(arrow);body.onClick=[this]{if(onClick)onClick();};arrow.onClick=[this]{if(onHistory)onHistory();};}
+ void setAvailability(bool canAudition,bool canBrowse){body.setEnabled(canAudition);arrow.setEnabled(canBrowse);}
+ void setOutdated(bool value,const juce::String&tooltip){bool changed=bool(body.getProperties().getWithDefault("outdated",false))!=value;body.getProperties().set("outdated",value);body.setTooltip(tooltip);if(changed)body.repaint();}
+ void setToggleState(bool selected,juce::NotificationType notification){body.setToggleState(selected,notification);arrow.repaint();}
+ void setClickingTogglesState(bool value){body.setClickingTogglesState(value);}
+ juce::Button&historyButton(){return arrow;}
+ void resized()override{body.setBounds(getLocalBounds());arrow.setBounds(getWidth()-28,0,28,getHeight());}
+};
 class ExportSettings final:public juce::Component{BridgeProcessor&p;juce::TextButton folder;juce::TextEditor suffix;juce::Label path,label;std::unique_ptr<juce::FileChooser>chooser;public:explicit ExportSettings(BridgeProcessor&processor):p(processor){setSize(440,150);for(auto*c:std::initializer_list<juce::Component*>{&folder,&suffix,&path,&label})addAndMakeVisible(c);folder.setButtonText(p.text("Carpeta de exportacion"));path.setText(p.exportDestination.getFullPathName(),juce::dontSendNotification);path.setTooltip(p.exportDestination.getFullPathName());label.setText(p.text("Sufijo del archivo"),juce::dontSendNotification);suffix.setText(p.exportSuffix,false);suffix.setInputRestrictions(64,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -_()[]");suffix.onTextChange=[this]{p.setExportOptions(p.exportDestination,suffix.getText());};folder.onClick=[this]{chooser=std::make_unique<juce::FileChooser>(p.text("Carpeta de exportacion"),p.exportDestination);auto safe=juce::Component::SafePointer<ExportSettings>(this);chooser->launchAsync(juce::FileBrowserComponent::openMode|juce::FileBrowserComponent::canSelectDirectories,[safe](const juce::FileChooser&fc){if(safe&&fc.getResult().isDirectory()){safe->p.setExportOptions(fc.getResult(),safe->suffix.getText());safe->path.setText(fc.getResult().getFullPathName(),juce::dontSendNotification);safe->path.setTooltip(fc.getResult().getFullPathName());}});};}void resized()override{folder.setBounds(14,12,412,30);path.setBounds(14,46,412,28);label.setBounds(14,84,150,30);suffix.setBounds(166,84,260,30);}void paint(juce::Graphics&g)override{g.fillAll(juce::Colour(0xff303c43));g.setColour(juce::Colour(0xff9aaab0));g.setFont(11);g.drawText(p.text("Destino y sufijo recordados para proximas exportaciones"),14,122,412,20,juce::Justification::left);}};
