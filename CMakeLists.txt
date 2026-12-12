@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(FL8RenderBridge VERSION 0.1.1 LANGUAGES C CXX)
+project(FL8RenderBridge VERSION 0.2.0 LANGUAGES C CXX)
 if(MSVC)
  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
@@ -13,7 +13,7 @@ juce_add_binary_data(BridgeResources SOURCES "${BRIDGE_HELPER}" Assets/OfficialF
 juce_add_plugin(FL8RenderBridge COMPANY_NAME papielguapo BUNDLE_ID com.papielguapo.fl8renderbridge
  PLUGIN_MANUFACTURER_CODE Piel PLUGIN_CODE F8Rb PRODUCT_NAME "FL8 RENDER" ICON_BIG "Assets/OfficialFL8.png"
  FORMATS VST3 Standalone VST3_CATEGORIES Fx Tools IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
-target_sources(FL8RenderBridge PRIVATE Source/Plugin.cpp Source/Render.cpp)
+target_sources(FL8RenderBridge PRIVATE Source/Plugin.cpp Source/Render.cpp Source/Workflow.cpp)
 target_compile_features(FL8RenderBridge PRIVATE cxx_std_17)
 target_compile_definitions(FL8RenderBridge PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 NOMINMAX)
 target_link_libraries(FL8RenderBridge PRIVATE BridgeResources juce::juce_audio_utils juce::juce_dsp

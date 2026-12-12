@@ -4,6 +4,20 @@ VST3 y aplicacion independiente para Windows x64 que procesan audio offline con 
 
 ![English interface](docs/vst-en.png)
 
+## Version 0.2.0
+
+- A/B sincronizado y seleccionado en naranja; **Versiones** abre el historial junto a A y B.
+- Exportacion rapida con destino y sufijo recordados, nombres sin sobrescrituras y estructura de carpetas.
+- Importacion de carpetas, seleccion multiple de resultados y progreso por archivo y total.
+- Lotes recuperables desde el proyecto, verificacion de resultados y reanudacion sin repetir archivos terminados.
+- Etapas float recuperables para normalizacion conjunta; stems con inicio y duracion conservados.
+- Preparacion y calibracion reutilizadas, con una instancia limpia del motor por render.
+- Sin medidores de efecto en tiempo real. Indicador FL Studio 8 fijo; transporte original y casillas naranjas.
+
+[Uso, recuperacion y comprobaciones de 0.2.0](docs/release-0.2.0.md).
+
+![Lotes](docs/batch.png)
+
 ## Funciones
 
 - Audio individual, captura del DAW y procesamiento por lotes de stems y drumkits.

@@ -5,7 +5,7 @@
   #define OutputDir "..\Dist"
 #endif
 #define Product "FL8 RENDER"
-#define Version "0.1.1"
+#define Version "0.2.0"
 
 [Setup]
 AppId={{0974A031-695B-46EE-A840-7C7559BFCDF8}
@@ -30,7 +30,7 @@ OutputBaseFilename=FL8-RENDER-Setup-Test
 #else
 PrivilegesRequired=admin
 UninstallDisplayIcon={app}\FL8 RENDER.exe
-OutputBaseFilename=FL8-RENDER-Setup-0.1.1-Windows-x64
+OutputBaseFilename=FL8-RENDER-Setup-0.2.0-Windows-x64
 #endif
 OutputDir={#OutputDir}
 Compression=lzma2/fast

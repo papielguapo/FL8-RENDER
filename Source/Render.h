@@ -4,8 +4,10 @@
 #include <functional>
 namespace bridge {
 struct Audio {juce::AudioBuffer<float> samples; double rate=48000; juce::String name;};
-struct Options {juce::File installation,projectDirectory;int quality=1, mode=0, bits=32;double rate=48000;bool showEngine=false,normalizeInput=false,normalizeOutput=false,freshProfile=false;double inputGain=1;};
+struct RenderSession {juce::File source,runtime;juce::String calibrationKey;double gain=0;int calibrationRuns=0,calibrationHits=0;};
+struct Options {std::shared_ptr<RenderSession>session;juce::File installation,projectDirectory;int quality=1, mode=0, bits=32;double rate=48000;bool showEngine=false,normalizeInput=false,normalizeOutput=false,freshProfile=false;double inputGain=1;};
 struct Result {juce::File file,folder;std::shared_ptr<Audio> audio;int trimmed=0;juce::String error;};
+juce::Result validateAudio(const Audio&,int expectedFrames,double expectedRate,bool expectSignal);
 double normalizationGain(double peak);
 void trimOneShot(Audio&);
 inline constexpr int templateCount=32;
